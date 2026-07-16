@@ -4,17 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Birdie Bakery - Scaling Calculator</title>
-  <!-- Tailwind CSS for sleek design -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts for clean kitchen aesthetic -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-    h1, h2 {
-      font-family: 'Playfair Display', serif;
-    }
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
   </style>
 </head>
 <body class="bg-stone-50 text-stone-800 min-h-screen pb-16">
@@ -34,7 +28,6 @@
     </div>
   </header>
 
-  <!-- Main Grid Layout -->
   <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
     
     <!-- LEFT COLUMN: ACTIVE SCALING INTERFACE (7 cols) -->
@@ -45,25 +38,17 @@
         <h2 class="text-2xl font-semibold text-stone-800 mb-4">Scale Your Bake</h2>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <!-- Select Recipe Dropdown -->
           <div>
             <label class="block text-xs font-semibold text-stone-500 uppercase mb-2">Active Recipe</label>
-            <select id="recipeSelect" onchange="loadRecipe()" class="w-full bg-stone-50 border border-stone-300 text-stone-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 font-medium">
-              <!-- Dynamically populated -->
-            </select>
+            <select id="recipeSelect" onchange="loadRecipe()" class="w-full bg-stone-50 border border-stone-300 text-stone-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 font-medium"></select>
           </div>
 
-          <!-- Target Yield (Scaling Control) -->
           <div>
             <label class="block text-xs font-semibold text-stone-500 uppercase mb-2">Target Yield</label>
             <div class="flex items-center">
-              <button onclick="adjustYield(-1)" class="bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-700 font-bold px-4 py-3 rounded-l-xl border border-stone-300 border-r-0 transition duration-150 text-xl select-none">
-                −
-              </button>
+              <button onclick="adjustYield(-1)" class="bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-700 font-bold px-4 py-3 rounded-l-xl border border-stone-300 border-r-0 transition duration-150 text-xl select-none">−</button>
               <input type="number" id="targetYieldInput" oninput="updateScaling()" min="1" class="w-full bg-stone-50 border border-stone-300 text-center font-bold text-stone-800 py-3 focus:outline-none focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 text-lg" value="36">
-              <button onclick="adjustYield(1)" class="bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-700 font-bold px-4 py-3 rounded-r-xl border border-stone-300 border-l-0 transition duration-150 text-xl select-none">
-                +
-              </button>
+              <button onclick="adjustYield(1)" class="bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-700 font-bold px-4 py-3 rounded-r-xl border border-stone-300 border-l-0 transition duration-150 text-xl select-none">+</button>
             </div>
           </div>
         </div>
@@ -85,10 +70,14 @@
             Reset Checklist
           </button>
         </div>
+        <ul id="ingredientsList" class="divide-y divide-stone-100"></ul>
+      </div>
 
-        <!-- Dynamic Ingredients List -->
-        <ul id="ingredientsList" class="divide-y divide-stone-100">
-          <!-- Dynamically populated -->
+      <!-- Instructions / Directions Card -->
+      <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-md">
+        <h3 class="text-xl font-semibold text-stone-800 mb-4">Directions</h3>
+        <ul id="instructionsList" class="space-y-4">
+          <!-- Dynamically populated instructions -->
         </ul>
       </div>
 
@@ -97,19 +86,16 @@
     <!-- RIGHT COLUMN: RECIPE CREATOR (5 cols) -->
     <section class="lg:col-span-5 space-y-6">
       
-      <!-- Recipe Creator / Paste Box Card -->
       <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-md">
         <h2 class="text-xl font-semibold text-stone-800 mb-1">Add a Custom Recipe</h2>
-        <p class="text-xs text-stone-500 mb-4">Paste raw text or write down a list of ingredients.</p>
+        <p class="text-xs text-stone-500 mb-4">Paste ingredients and instructions below.</p>
 
         <form id="recipeForm" onsubmit="saveCustomRecipe(event)" class="space-y-4">
-          <!-- Recipe Title -->
           <div>
             <label class="block text-xs font-semibold text-stone-500 uppercase mb-1">Recipe Name</label>
             <input type="text" id="newRecipeName" required placeholder="e.g., Sourdough Chocolate Chip Cookies" class="w-full border border-stone-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700">
           </div>
 
-          <!-- Base Yield Configuration -->
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-stone-500 uppercase mb-1">Base Yield Qty</label>
@@ -121,17 +107,16 @@
             </div>
           </div>
 
-          <!-- Paste Ingredients Text Area -->
           <div>
-            <div class="flex justify-between items-center mb-1">
-              <label class="block text-xs font-semibold text-stone-500 uppercase">Ingredients List</label>
-              <span class="text-[10px] text-stone-400">Format: Weight + Unit + Name</span>
-            </div>
-            <textarea id="newRecipeIngredientsText" required rows="8" placeholder="Type or paste ingredients (one per line):&#10;800g Bread Flour&#10;700g Water&#10;20g Fine Sea Salt&#10;200g Active Starter" class="w-full border border-stone-300 rounded-xl p-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 placeholder-stone-300 leading-relaxed"></textarea>
-            <p class="text-[10px] text-stone-400 mt-1">Our smart parser handles metric weight (g, kg), ounces (oz), cups, tsp, tbsp, and standard units seamlessly.</p>
+            <label class="block text-xs font-semibold text-stone-500 uppercase mb-1">Ingredients List</label>
+            <textarea id="newRecipeIngredientsText" required rows="6" placeholder="Type or paste ingredients (one per line):&#10;800g Bread Flour&#10;700g Water" class="w-full border border-stone-300 rounded-xl p-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700"></textarea>
           </div>
 
-          <!-- Save Button -->
+          <div>
+            <label class="block text-xs font-semibold text-stone-500 uppercase mb-1">Directions (Optional)</label>
+            <textarea id="newRecipeInstructionsText" rows="6" placeholder="Type or paste instructions (one step per line)." class="w-full border border-stone-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700"></textarea>
+          </div>
+
           <button type="submit" class="w-full bg-amber-800 hover:bg-amber-900 text-white font-semibold py-3 rounded-xl transition duration-150 shadow-sm text-sm">
             Save & Load Recipe
           </button>
@@ -139,13 +124,9 @@
       </div>
 
     </section>
-
   </main>
 
   <script>
-    // ----------------------------------------------------
-    // DEFAULT STARTER RECIPES (Pre-loaded with Funfetti!)
-    // ----------------------------------------------------
     const defaultRecipes = [
       {
         id: 'sourdough-funfetti-cookies',
@@ -162,6 +143,16 @@
           { name: 'Salt', baseQty: 3, unit: 'g' },
           { name: 'Unbleached All-Purpose Flour', baseQty: 350, unit: 'g' },
           { name: 'Jimmie Sprinkles (divided)', baseQty: 245, unit: 'g' }
+        ],
+        instructions: [
+          "Cream Butter and Sugar: Add room temperature butter and sugar into a large bowl and cream together using beaters until the mixture is light and fluffy.", //[span_0](start_span)[span_0](end_span)
+          "Add Wet Ingredients: Add egg, sourdough discard, and vanilla extract, and mix until combined.", //[span_1](start_span)[span_1](end_span)
+          "Add Dry Ingredients: Add baking soda, salt, and flour on low speed.", //[span_2](start_span)[span_2](end_span)
+          "Fold in Sprinkles: Fold in 3/4 cup sprinkles to the dough.", //[span_3](start_span)[span_3](end_span)
+          "Scoop Dough: Scoop the cookie dough into balls using a 1 1/2 Tablespoon cookie scoop. This will make 36 cookies.", //[span_4](start_span)[span_4](end_span)
+          "Roll in Sprinkles (optional): Add 3/4 cup sprinkles to a small bowl and roll the dough balls in the sprinkles.", //[span_5](start_span)[span_5](end_span)
+          "Refrigerate Dough: Add the dough balls to a lined baking sheet. Refrigerate covered for at least 30 minutes or up to 2 days. You can omit refrigerating the dough but the cookies will bake up flatter.", //[span_6](start_span)[span_6](end_span)
+          "Bake: Preheat the oven to 350°F. Divide the dough balls between 2 lined large baking sheets. Bake for 12-15 minutes or until the edges are just slightly turning golden brown and the middle of the cookie has lost its sheen. If you are baking 2 trays at once, I recommend rotating racks midway through; note the cookies may take an extra minute or two to bake. Let the cookies cool for 5 minutes and then transfer to a cooling rack." //[span_7](start_span)[span_7](end_span)
         ]
       },
       {
@@ -175,6 +166,16 @@
           { name: 'Water (warm)', baseQty: 700, unit: 'g' },
           { name: 'Active Sourdough Starter', baseQty: 200, unit: 'g' },
           { name: 'Fine Sea Salt', baseQty: 20, unit: 'g' }
+        ],
+        instructions: [
+          "Autolyse: Mix flours and water. Let rest for 1 hour.",
+          "Add starter and salt. Mix thoroughly.",
+          "Perform stretch and folds every 30 minutes for 2 hours.",
+          "Bulk ferment until doubled in size (4-6 hours depending on temp).",
+          "Divide and preshape. Rest 20 minutes.",
+          "Final shape and place in bannetons.",
+          "Cold retard in the fridge overnight.",
+          "Bake in a preheated Dutch oven at 450°F (20 mins with lid on, 20 mins lid off)."
         ]
       }
     ];
@@ -183,9 +184,6 @@
     let activeRecipe = null;
     let checkedIngredients = {};
 
-    // ----------------------------------------------------
-    // APP INITIALIZATION
-    // ----------------------------------------------------
     function init() {
       const stored = localStorage.getItem('birdie_recipes');
       if (stored) {
@@ -194,7 +192,6 @@
         recipes = [...defaultRecipes];
         localStorage.setItem('birdie_recipes', JSON.stringify(recipes));
       }
-
       populateRecipeDropdown();
       loadRecipe();
     }
@@ -206,9 +203,6 @@
       }
     }
 
-    // ----------------------------------------------------
-    // UI DROPDOWN & SELECTION MANAGEMENT
-    // ----------------------------------------------------
     function populateRecipeDropdown() {
       const select = document.getElementById('recipeSelect');
       select.innerHTML = '';
@@ -231,12 +225,10 @@
         document.getElementById('baseYieldDisplay').textContent = `${activeRecipe.baseYield} ${activeRecipe.yieldUnit}`;
         checkedIngredients = {};
         updateScaling();
+        renderInstructions();
       }
     }
 
-    // ----------------------------------------------------
-    // SCALING & CALCULATION LOGIC
-    // ----------------------------------------------------
     function adjustYield(change) {
       const input = document.getElementById('targetYieldInput');
       let currentVal = parseInt(input.value) || 0;
@@ -247,13 +239,10 @@
 
     function updateScaling() {
       if (!activeRecipe) return;
-
       const targetYield = parseInt(document.getElementById('targetYieldInput').value) || 1;
       const baseYield = activeRecipe.baseYield;
       const scaleMultiplier = targetYield / baseYield;
-
       document.getElementById('scaleMultiplier').textContent = `${scaleMultiplier.toFixed(2)}x`;
-
       renderIngredients(scaleMultiplier);
     }
 
@@ -264,12 +253,10 @@
       activeRecipe.ingredients.forEach((ing, index) => {
         const scaledQty = ing.baseQty * multiplier;
         const isChecked = checkedIngredients[index] || false;
-
         const li = document.createElement('li');
         li.className = `flex items-center justify-between p-4 cursor-pointer hover:bg-stone-50 select-none transition duration-150 ${isChecked ? 'bg-stone-100/50' : ''}`;
         li.onclick = () => toggleCheck(index);
 
-        // Render quantity with formatting
         const formattedQty = formatQty(scaledQty, ing.unit);
 
         li.innerHTML = `
@@ -283,21 +270,36 @@
             ${formattedQty} <span class="text-xs font-medium text-stone-500 font-sans">${ing.unit}</span>
           </span>
         `;
+        listEl.appendChild(li);
+      });
+    }
 
+    function renderInstructions() {
+      const listEl = document.getElementById('instructionsList');
+      listEl.innerHTML = '';
+
+      if (!activeRecipe.instructions || activeRecipe.instructions.length === 0) {
+        listEl.innerHTML = '<p class="text-sm text-stone-500 italic">No directions provided for this recipe.</p>';
+        return;
+      }
+
+      activeRecipe.instructions.forEach((step, index) => {
+        const li = document.createElement('li');
+        li.className = "flex gap-4 text-stone-700 text-sm leading-relaxed";
+        li.innerHTML = `
+          <span class="font-bold text-amber-800">${index + 1}.</span>
+          <p>${step}</p>
+        `;
         listEl.appendChild(li);
       });
     }
 
     function formatQty(qty, unit) {
       if (isNaN(qty)) return '0';
-      // Grams round to up to 1 decimal place to handle precise small scaling of light spices/soda
       if (unit.toLowerCase() === 'g' || unit.toLowerCase() === 'grams' || unit.toLowerCase() === 'gram') {
-        if (qty < 10) {
-          return Number(qty.toFixed(1)).toString(); // Keep 1 decimal place for small gram values (like 1.3g vanilla)
-        }
-        return Math.round(qty); // Round to nearest whole gram for larger values (like flours/butters)
+        if (qty < 10) return Number(qty.toFixed(1)).toString();
+        return Math.round(qty);
       }
-      // Volumetric measurements are cleaner with up to 2 decimal points
       return Number(qty.toFixed(2)).toString();
     }
 
@@ -313,9 +315,6 @@
       renderIngredients(targetYield / activeRecipe.baseYield);
     }
 
-    // ----------------------------------------------------
-    // INTELLIGENT TEXT PARSER FOR RECIPE CREATION
-    // ----------------------------------------------------
     function parseIngredientsText(text) {
       const lines = text.split('\n');
       const parsedList = [];
@@ -324,7 +323,6 @@
         line = line.trim();
         if (!line) return;
 
-        // Matches strings like: "250g flour", "1.5 cups white sugar", "2 eggs"
         const regex = /^([\d\./\s]+)\s*(g|grams|gram|oz|ounces|ounce|ml|l|cups|cup|c|tbsp|tsp|lbs|lb|kg|units|unit|x)?\s+(.+)$/i;
         const match = line.match(regex);
 
@@ -332,7 +330,6 @@
           let qtyStr = match[1].trim();
           let qty = parseFloat(qtyStr);
 
-          // Smart fraction parsing (e.g., 3/4, 1 1/2)
           if (qtyStr.includes('/')) {
             const parts = qtyStr.split('/');
             if (parts.length === 2) {
@@ -351,7 +348,6 @@
             unit: match[2] ? match[2].trim() : ''
           });
         } else {
-          // If match fails, treat the entire line as a standalone non-scaleable ingredient
           parsedList.push({
             name: line,
             baseQty: 0,
@@ -359,7 +355,6 @@
           });
         }
       });
-
       return parsedList;
     }
 
@@ -369,9 +364,11 @@
       const name = document.getElementById('newRecipeName').value.trim();
       const baseYield = parseInt(document.getElementById('newRecipeBaseYield').value) || 1;
       const yieldUnit = document.getElementById('newRecipeYieldUnit').value.trim();
-      const text = document.getElementById('newRecipeIngredientsText').value;
+      const ingredientsText = document.getElementById('newRecipeIngredientsText').value;
+      const instructionsText = document.getElementById('newRecipeInstructionsText').value;
 
-      const parsedIngredients = parseIngredientsText(text);
+      const parsedIngredients = parseIngredientsText(ingredientsText);
+      const parsedInstructions = instructionsText.split('\n').map(line => line.trim()).filter(line => line.length > 0);
 
       if (parsedIngredients.length === 0) {
         alert('Please enter at least one valid ingredient line.');
@@ -379,13 +376,13 @@
       }
 
       const newId = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-
       const newRecipe = {
         id: newId,
         name: name,
         baseYield: baseYield,
         yieldUnit: yieldUnit,
-        ingredients: parsedIngredients
+        ingredients: parsedIngredients,
+        instructions: parsedInstructions
       };
 
       const existingIdx = recipes.findIndex(r => r.id === newId);
@@ -402,7 +399,6 @@
       loadRecipe();
     }
 
-    // Start App
     init();
   </script>
 </body>
