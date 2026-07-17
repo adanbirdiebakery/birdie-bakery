@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Birdie Bakery - Scaling Calculator</title>
+  <title>A Little Birdie Bakery - Scaling Calculator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
   <style>
@@ -16,7 +16,7 @@
   <header class="bg-white border-b border-stone-200/80 py-6 px-4 mb-8 shadow-sm">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-center sm:text-left">
-        <h1 class="text-3xl font-semibold text-amber-800 italic">Birdie Bakery</h1>
+        <h1 class="text-3xl font-semibold text-amber-800 italic">A Little Birdie Bakery</h1>
         <p class="text-xs tracking-widest text-stone-500 uppercase font-medium mt-1">Kitchen Scale & Recipe Customizer</p>
       </div>
       <div class="flex gap-2">
@@ -108,6 +108,9 @@
   </main>
 
   <script>
+    // Changed local storage key to force app to drop old cached data and load these new recipes automatically
+    const storageKey = 'alittlebirdie_recipes_v2';
+
     const defaultRecipes = [
       {
         id: 'sourdough-funfetti-cookies',
@@ -158,14 +161,14 @@
           { name: 'Chopped Dark Chocolate', baseQty: 300, unit: 'g' }
         ],
         instructions: [
-          "In a stand mixer fitted with the paddle attachment, cream the butter, brown sugar and granulated sugar until light and fluffy, about 4 minutes.[span_1](start_span)[span_1](end_span)",
-          "Add the eggs, one at a time, beating well after each addition. Add the oil, sourdough starter, milk and vanilla.[span_2](start_span)[span_2](end_span)",
-          "In a separate bowl, whisk together the all purpose flour, bread flour, baking powder, baking soda, and salt. Add this to the wet mixture.[span_3](start_span)[span_3](end_span)",
-          "Fold in the chocolate chunks with a wooden spoon.[span_4](start_span)[span_4](end_span)",
-          "Cover and chill the dough for 1 hr.[span_5](start_span)[span_5](end_span)",
-          "Preheat your oven to 350 F. Line 2 rimmed baking sheets.[span_6](start_span)[span_6](end_span)",
-          "Portion the dough into 2 heaping tbsp. balls (about 30 g each). Place onto the baking sheets.[span_7](start_span)[span_7](end_span)",
-          "Bake the cookies for 11-12 minutes.[span_8](start_span)[span_8](end_span)"
+          "In a stand mixer fitted with the paddle attachment, cream the butter, brown sugar and granulated sugar until light and fluffy, about 4 minutes.",
+          "Add the eggs, one at a time, beating well after each addition. Add the oil, sourdough starter, milk and vanilla.",
+          "In a separate bowl, whisk together the all purpose flour, bread flour, baking powder, baking soda, and salt. Add this to the wet mixture.",
+          "Fold in the chocolate chunks with a wooden spoon.",
+          "Cover and chill the dough for 1 hr.",
+          "Preheat your oven to 350 F. Line 2 rimmed baking sheets.",
+          "Portion the dough into 2 heaping tbsp. balls (about 30 g each). Place onto the baking sheets.",
+          "Bake the cookies for 11-12 minutes."
         ]
       },
       {
@@ -433,12 +436,12 @@
     let checkedIngredients = {};
 
     function init() {
-      const stored = localStorage.getItem('birdie_recipes');
+      const stored = localStorage.getItem(storageKey);
       if (stored) {
         recipes = JSON.parse(stored);
       } else {
         recipes = [...defaultRecipes];
-        localStorage.setItem('birdie_recipes', JSON.stringify(recipes));
+        localStorage.setItem(storageKey, JSON.stringify(recipes));
       }
       populateRecipeDropdown();
       loadRecipe();
@@ -446,7 +449,7 @@
 
     function resetApp() {
       if (confirm('Are you sure you want to reset and restore default recipes?')) {
-        localStorage.removeItem('birdie_recipes');
+        localStorage.removeItem(storageKey);
         init();
       }
     }
@@ -640,7 +643,7 @@
         recipes.push(newRecipe);
       }
 
-      localStorage.setItem('birdie_recipes', JSON.stringify(recipes));
+      localStorage.setItem(storageKey, JSON.stringify(recipes));
       document.getElementById('recipeForm').reset();
       populateRecipeDropdown();
       document.getElementById('recipeSelect').value = newId;
